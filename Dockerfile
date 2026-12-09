@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags "-s -w -X github.com/aquasecurity/trivy/pkg/version/app.ver=${TRIVY_VERSION#v}" \
     -o /out/trivy ./cmd/trivy
 
-FROM alpine:3.24
+FROM alpine:3.25
 # docker-cli: talks to the host daemon via the mounted socket. coreutils: df -B / nproc / cut.
 RUN apk add --no-cache docker-cli coreutils ca-certificates tzdata
 COPY --from=trivy /out/trivy /usr/local/bin/trivy
